@@ -29,6 +29,8 @@ body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,Arial,sans-serif;color
 #bar{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.1);z-index:20;display:none}
 #bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold))}
 #mute{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:30;width:42px;height:42px;padding:0;margin:0;font-size:20px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#mus{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:60px;z-index:30;width:42px;height:42px;padding:0;margin:0;font-size:20px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none}
+#mus.pl{animation:beat 1.4s ease-in-out infinite}
 #load{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#2a0a1c,#5b1537);transition:opacity .7s}
 #load.out{opacity:0;pointer-events:none}
 #load .lh{font-size:64px;animation:beat 1s ease-in-out infinite}
@@ -114,6 +116,8 @@ button.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,
 <div id="fx"></div>
 <div id="bar"><i id="barfill"></i></div>
 <button id="mute" aria-label="الصوت" data-ns onclick="toggleMute()">🔊</button>
+<audio id="bg" src="song.mp3" loop preload="metadata"></audio>
+<button id="mus" aria-label="الأغنية" data-ns onclick="toggleMusic()">🎵</button>
 <main>
 
 <section class="screen on" id="s0">
@@ -193,10 +197,6 @@ button.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,
   </div>
   <div id="end">
     <div class="sec">
-      <p class="ft">الأغنية اللي بتفكرني بيكي دايما 🎶</p>
-      <a class="btn spot" target="_blank" rel="noopener" href="https://open.spotify.com/track/6yrZoKcoa7EIx7e7uCCmPW?si=efd0c4df5c5c4fc2">🎵 شغلي الأغنية على سبوتيفاي</a>
-    </div>
-    <div class="sec">
       <button id="love" data-ns onclick="love()">بحبك 💗</button>
       <p id="lovetxt"></p><p id="cnt"></p>
     </div>
@@ -227,7 +227,12 @@ function noise(t,d,f0,f1,v){var c=ac();if(!c||muted)return;var n=Math.floor(c.sa
 var SFX={open:function(){noise(0,.5,600,3000,.25);noise(.45,.35,2500,900,.12);tone(660,.5,.3,.03)},tick:function(){tone(880,0,.07,.05)},pop:function(){tone(520,0,.12,.07);tone(780,.05,.14,.05)},win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.11,.5,.07)})},no:function(){tone(220,0,.2,.06,'triangle');tone(165,.12,.25,.05,'triangle')}};
 var KB=null;
 function key(){var c=ac();if(!c||muted)return;if(!KB){var n=Math.floor(c.sampleRate*.03),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);KB=b}var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=KB;s.playbackRate.value=.9+Math.random()*.3;f.type='bandpass';f.frequency.value=1800+Math.random()*1800;f.Q.value=.8;g.gain.value=.22;s.connect(f);f.connect(g);g.connect(c.destination);s.start()}
-function toggleMute(){muted=!muted;document.getElementById('mute').textContent=muted?'🔇':'🔊'}
+var musicOn=false,fadeT;
+function startMusic(){var a=document.getElementById('bg'),b=document.getElementById('mus');b.style.display='block';a.volume=0;a.muted=muted;var p=a.play();if(p&&p.then)p.then(function(){musicOn=true;b.classList.add('pl');fade(a,.4)}).catch(function(){b.classList.remove('pl')})}
+function fade(a,to){clearInterval(fadeT);fadeT=setInterval(function(){var v=a.volume+(to>a.volume?.02:-.02);if(Math.abs(v-to)<.02){a.volume=to;clearInterval(fadeT)}else a.volume=Math.max(0,Math.min(1,v))},120)}
+function toggleMusic(){var a=document.getElementById('bg'),b=document.getElementById('mus');if(a.paused){a.volume=.4;a.play();musicOn=true;b.classList.add('pl')}else{a.pause();musicOn=false;b.classList.remove('pl')}}
+document.addEventListener('visibilitychange',function(){var a=document.getElementById('bg');if(document.hidden){a.pause()}else if(musicOn){a.play()}});
+function toggleMute(){muted=!muted;document.getElementById('bg').muted=muted;document.getElementById('mute').textContent=muted?'🔇':'🔊'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,.btn');if(b&&!b.closest('[data-ns]')&&!b.hasAttribute('data-ns'))SFX.tick()});
 
 function ctr(el){var r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
@@ -237,7 +242,7 @@ function rain(n){for(var i=0;i<n;i++){var e=document.createElement('span'),cf=i%
 e.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY('+(innerHeight+60)+'px) rotate(540deg)'}],{duration:2500+Math.random()*2500,delay:Math.random()*1200,fill:'backwards'}).onfinish=(function(el){return function(){el.remove()}})(e)}}
 
 function show(id){CUR=id;var a=document.querySelectorAll('.screen');for(var i=0;i<a.length;i++)a[i].classList.remove('on');var sc=document.getElementById(id);sc.classList.add('on');document.getElementById('bar').style.display=id==='s3'?'block':'none';window.scrollTo(0,0);onScroll();if(id==='s2'||id==='s3')prep(sc)}
-function openEnv(){var e=document.getElementById('env');if(e.classList.contains('open'))return;SFX.open();e.classList.add('open');document.getElementById('hint').style.opacity=0;setTimeout(function(){e.classList.add('gone')},2000);setTimeout(function(){show('s1');setTimeout(function(){document.getElementById('ans').focus()},400)},2600)}
+function openEnv(){var e=document.getElementById('env');if(e.classList.contains('open'))return;SFX.open();startMusic();e.classList.add('open');document.getElementById('hint').style.opacity=0;setTimeout(function(){e.classList.add('gone')},2000);setTimeout(function(){show('s1');setTimeout(function(){document.getElementById('ans').focus()},400)},2600)}
 function norm(v){return v.replace(/[\u064B-\u065F\u0640]/g,'').replace(/[ىئ]/g,'ي').replace(/[أإآ]/g,'ا').replace(/[^\u0621-\u064A]/g,'')}
 function check(){var inp=document.getElementById('ans'),msg=document.getElementById('msg'),gl=document.getElementById('gl'),raw=inp.value.trim();
 function bad(t){msg.textContent=t;SFX.no();gl.classList.remove('shake');void gl.offsetWidth;gl.classList.add('shake')}
