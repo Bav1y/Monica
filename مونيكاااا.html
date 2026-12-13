@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رسالة ليكي يا مونيكا</title>
+<meta name="claude:search" content="صفحة رسالة رومانسية على شكل ظرف ثلاثي الأبعاد بخلفية قلوب متطايرة. الزائرة تفتح الظرف وتجاوب على سؤال سري، فتظهر صفحة اعتذار ثم رسالة حب كاملة بمناسبة 12/12 مع زر لأغنية على سبوتيفاي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0a1c">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#2a0a1c;--bg2:#5b1537;--rose:#ff6b9a;--rose2:#ff9ec0;--gold:#f6d28b;--paper:#fff8f3;--ink:#4a1830}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,Arial,sans-serif;color:#fff;
+background:radial-gradient(1200px 700px at 80% -10%,#8a2150 0%,transparent 60%),radial-gradient(900px 600px at 0% 110%,#6a1a45 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));
+background-attachment:fixed;overflow-x:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#fx span{position:absolute;bottom:-60px;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.5}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+#bar{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.1);z-index:20;display:none}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold))}
+main{position:relative;z-index:1;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 40px}
+.screen{display:none;width:100%;max-width:600px;text-align:center}
+.screen.on{display:block;animation:in .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+#s0.on{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85vh}
+#s1.on{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85vh}
+.kicker{letter-spacing:.2em;color:var(--gold);font-size:14px;margin:0 0 6px}
+h1{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(30px,8vw,44px);margin:0 0 6px;line-height:1.5;text-shadow:0 4px 24px rgba(255,107,154,.45)}
+.sub{margin:0 0 8px;color:#ffd6e5;font-size:16px}
+.hint{margin-top:26px;color:#ffd6e5;font-size:15px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+
+/* envelope */
+.stage{perspective:1000px;margin:56px 0 10px}
+.env{position:relative;width:min(320px,82vw);aspect-ratio:3/2;cursor:pointer;transition:transform .5s,opacity .8s;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+@keyframes float{50%{transform:translateY(-10px)}}
+.env:hover{transform:scale(1.04)}
+.env div{position:absolute}
+.env .back{inset:0;background:#e8a0b8;border-radius:10px;z-index:1}
+.env .letter{left:7%;right:7%;top:8%;bottom:6%;background:var(--paper);border-radius:8px;z-index:2;transition:transform 1s cubic-bezier(.3,.9,.3,1) .45s;padding:16px;display:flex;flex-direction:column;gap:9px}
+.env .letter i{display:block;height:6px;border-radius:3px;background:#f2cfdb}
+.env .letter i:nth-child(2){width:80%}.env .letter i:nth-child(3){width:60%}
+.env .pk{inset:0;z-index:3}
+.env .pl{inset:0;background:#f4b6cb;clip-path:polygon(0 0,52% 52%,0 100%);border-radius:10px 0 0 10px}
+.env .pr{inset:0;background:#f7bfd2;clip-path:polygon(100% 0,48% 52%,100% 100%);border-radius:0 10px 10px 0}
+.env .pb{inset:0;background:#ee9fbb;clip-path:polygon(0 100%,50% 40%,100% 100%);border-radius:0 0 10px 10px}
+.env .flap{left:0;right:0;top:0;height:58%;z-index:5;transform-origin:top;transition:transform .7s ease,z-index 0s .35s;background:linear-gradient(#ff8fb4,#f27aa0);clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:visible}
+.env .seal{left:50%;top:48%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;z-index:6;background:radial-gradient(circle at 35% 30%,#ff5a86,#b3123f);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 -3px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:24px;transition:opacity .3s}
+.env.open{animation:none;cursor:default}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-62%)}
+.env.gone{opacity:0;transform:scale(.9) translateY(-30px)}
+
+/* glass card */
+.glass{background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:30px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);width:100%}
+.lock{font-size:46px;margin-bottom:6px}
+.glass .q{font-family:'Aref Ruqaa',serif;font-size:clamp(24px,6.5vw,32px);margin:0 0 12px;line-height:1.7}
+input{width:100%;font:inherit;font-size:19px;padding:14px;border:2px solid rgba(255,255,255,.35);border-radius:16px;margin:10px 0 6px;text-align:center;background:rgba(255,255,255,.12);color:#fff;transition:.2s}
+input::placeholder{color:#ffc9dc}
+input:focus{outline:none;border-color:var(--rose2);background:rgba(255,255,255,.18);box-shadow:0 0 0 4px rgba(255,107,154,.25)}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.msg{min-height:30px;color:#ffd0e0;font-weight:600;margin:4px 0}
+
+button,a.btn{display:inline-block;font:inherit;font-weight:700;font-size:17px;color:#fff;border:0;border-radius:999px;padding:13px 32px;margin-top:12px;cursor:pointer;text-decoration:none;background:linear-gradient(135deg,#ff6b9a,#e0356f);box-shadow:0 10px 24px rgba(224,53,111,.45);transition:transform .2s,box-shadow .2s}
+button:hover,a.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(224,53,111,.6)}
+a.btn.spot{background:linear-gradient(135deg,#1ed760,#12a24a);box-shadow:0 10px 24px rgba(30,215,96,.35)}
+a.btn.ghost,button.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+/* paper */
+.head{margin:10px 0 22px}
+.paper{position:relative;background:var(--paper);color:var(--ink);text-align:right;border-radius:10px 10px 16px 16px;padding:34px 26px 26px;line-height:2.05;box-shadow:0 26px 60px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 34px,rgba(240,170,195,.22) 34px 35px)}
+.paper:before{content:"";position:absolute;top:0;right:26px;width:4px;bottom:0;background:rgba(255,107,154,.28)}
+.paper:after{content:"💗";position:absolute;top:-16px;left:22px;font-size:30px}
+.paper p{margin:0 0 16px;font-size:17.5px;padding-right:14px}
+.sign{text-align:center;font-family:'Aref Ruqaa',serif;font-size:26px;color:#c01f56;padding:0!important}
+.ft{margin:26px 0 6px;color:#ffd6e5;font-family:'Aref Ruqaa',serif;font-size:24px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<div id="bar"><i id="barfill"></i></div>
+<main>
+
+<section class="screen on" id="s0">
+  <p class="kicker">12 / 12</p>
+  <h1>في حاجة ليكي يا مونيكا</h1>
+  <p class="sub">جوه الظرف ده رسالة مخصوص ليكي</p>
+  <div class="stage">
+    <div class="env" id="env" onclick="openEnv()" role="button" aria-label="افتحي الظرف">
+      <div class="back"></div>
+      <div class="letter"><i></i><i></i><i></i><i></i></div>
+      <div class="pk"><div class="pl"></div><div class="pr"></div><div class="pb"></div></div>
+      <div class="flap"></div>
+      <div class="seal">❤️</div>
+    </div>
+  </div>
+  <p class="hint" id="hint">دوسي على الظرف عشان تفتحيه</p>
+</section>
+
+<section class="screen" id="s1">
+  <div class="glass" id="gl">
+    <div class="lock">🔐</div>
+    <p class="kicker">سؤال سري قبل الرسالة</p>
+    <p class="q" id="q"></p>
+    <input id="ans" type="text" placeholder="اكتبي الإجابة هنا..." autocomplete="off" onkeydown="if(event.key==='Enter')check()">
+    <div class="msg" id="msg"></div>
+    <button onclick="check()">افتحي الرسالة 💌</button>
+  </div>
+</section>
+
+<section class="screen" id="s2">
+  <div class="head"><p class="kicker">الجزء الأول</p><h1>الأول، اعتذار 🥺</h1></div>
+  <div class="paper">
+    <p>قبل ما تبدأي قراية، أنا والله مشكيتش فيكي وبحبك جدا، وعارف إنك مش بتخونيني. التعبير ممكن يكون طلع مني غلط.</p>
+    <p>أنا كان قصدي إنك بتكلمي حد كل ده ومع ذلك مكانش عندك وقت ليا، وأكيد مش حد من أهلك، ما أهلك كلهم عندك. فحسيت بسبب كده إني تقيل. والله ده مكانش اللي في دماغي.</p>
+    <p>مكنتش حابب يبقى في بينا تاتش زي ده في يوم زي ده، بس للأسف حصل التاتش الرخم ده. عامة حصل خير، وأتمنى تبقي بجد تمام، وأنا آسف على طريقتي برضو. وبحبككككك ♥️</p>
+  
+  </div>
+  <button onclick="show('s3')">كملي الرسالة 💗</button>
+</section>
+
+<section class="screen" id="s3">
+  <div class="head"><p class="kicker">الجزء التاني</p><h1>رسالة 12/12 💌</h1></div>
+  <div class="paper">
+    <p>بما إن النهاردة 12/12 قلت أخدها حجة وأقعد أحب فيكي شوية. وهي حاجة مش بتيجي غير مرة في السنة وتاريخ مميز، فحسيت إن لازم أستغل المناسبة وأبعتلك رسالة تنامي عليها، وعشان تعرفي إني بحبك أوي أوي أوي ♥️🫂</p>
+    <p>كل مرة بييجي تاريخ مميز زي ده بفكر أكتبلك إيه جديد ومختلف عن اللي قلته قبل كده. الموضوع صعب، مش لأن الكلام عنك قليل، لكن لأن الكلام مش عارف يوصف اللي جوايا. بلاقي نفسي بكتب كلام متكرر، بس كله جاي من نفس المشاعر. ومهما كتبت بحس إن لسه في كلام كتير جوايا، وبأكدلك إن مشاعري أكتر بكتير من اللي مكتوب.</p>
+    <p>المهم، 12/12 مجرد رقمين شبه بعض والناس بتقول عليه مميز، مع إنه مفيش حاجة مميزة بتحصل فيه. بس مش مشكلة نخليه مميز، لأن وجودك لوحده بيميز أي يوم. وبتمنى نفضل مع بعض وشبه بعض زي التاريخ ده، ونفضل كل سنة سوا. أكتبلك وأحب فيكي، أو نبقى في بيتنا وأحب فيكي هناك ونخرج ونتفسح.</p>
+    <p>وأهم حاجة نعرف نسامح بعض عشان نكمل سوا، ونتفاهم ونطبطب على بعض ونفهم بعض حتى من غير كلام. ونبقى دايما الشخص اللي التاني بيرتاحله أول ما الدنيا تتقل عليه، ويقدر يشتكيله ويحكيله ويبين ضعفه قدامه من غير أي كسوف.</p>
+    <p>أنا عارف إني صعب وبقيت وحش الفترة دي، وبتعصب وبزعل وبتضايق بسرعة. والله غصب عني بسبب الضغط، في الدراسة وإني حاسس إني متأخر، ومن أهلي، ومن إحساسي إني فاشل. وعارف إنك مضغوطة كمان ولازم نراعي بعض. أنا آسف لو الفترة دي مش مظبوط، بس أنا ملييش غيرك، أعمل إيه 🥹 لو مكنتش معاكي في كل حالاتي أبقى مع مين؟ وإنتي كمان تعالي ليا في كل حالاتك هتلاقيني بخدك في حضني.</p>
+    <p>ومقدرش أستغنى عنك ولا أقدر على زعلك. أول ما بفتح عيني أول حاجة بعملها أفتح النت وأدخل شاتك أقرأ رسايلك، وتبقي أول حد كلمته. بحب أسمع يومك كان عامل إزاي، وأحس إني معاكي في كل يومك. وحتى وإنتي نايمة بصورلك كل حاجة وأشاركك بيها، عشان أحس إنك شايفة اللي أنا شايفه كإنك معايا. وبحب لما إنتي كمان بتصوري حاجة وتوريهالي. الحاجات الصغيرة دي بتفرق معايا جدا. ومهما كان الموضوع صغير أو تافه بالنسبالك، احكيهولي. عمري ما هقلل منه، لأنه طالما بتشاركيه معايا فهو مهم.</p>
+    <p>عارفة؟ أنا مش بستنى منك تعملي حاجة معينة عشان أحبك. بحبك زي ما إنتي، بشخصيتك وضحكتك ورخامتك وعصبيتك وكل تفاصيلك اللي بقيت عارفها وبحبها واحدة واحدة. حتى الحاجات اللي بتستفزني فيكي بقت من الحاجات اللي بتضحكني لما أفتكرها 😂♥️ وعشان كده لما بتسأليني ليه بحبك بقولك معرفش، لأني فعلا بحبك كده كلها يا مونيكا، مش عشان سبب معين.</p>
+    <p>ونفسي نعيش تفاصيل كتير سوا، وتبقى عندنا ذكريات نرجعلها ونضحك عليها، ونفتكر أول خروجاتنا وأول كل حاجة حلوة حصلت بينا. ونفرح بحاجات بسيطة كإنها أول مرة، وحتى خناقاتنا نضحك عليها لما نفتكرها وأنا أخد علقة عليها. ونفسي لما الدنيا تضغط عليكي تشوفيني أول حد تروحيله، وتلاقي عندي مساحة ترتاحي فيها، تحكي أو تيجي في حضني وتسكتي. حتى لو مش هفهمك أوي، كفاية إني أبقى المكان المريح اللي تقدري تحكي فيه كل حاجة، وأكيد هحاول أفهم عشانك.</p>
+    <p>مش عايز علاقتنا تبقى مجرد إننا بنحب بعض. عايزنا نبقى صحاب وحبايب وسند لبعض، ونشجع بعض ونفرح بنجاح بعض من قلبنا. عشان كده كل كلام تشجيعك ليا بعمله ستار، لأني بحب تشجيعك أوي وبفرح بجد.</p>
+    <p>وبتمنى لما يجي 12/12 السنة الجاية نكون لسه بنبعت لبعض رسايل زي دي، ونكون حققنا حاجات كتير نفسنا فيها، ويمكن قربنا خطوات من اليوم اللي نبقى فيه في بيت واحد وحياة واحدة، نحكي عن يومنا واحنا قاعدين جنب بعض بدل الشات والمكالمات. وأقدر أشوف ضحكتك قدامي كل يوم من غير ما أستنى صورة أو فويس، وعشان لما نتخانق أقوم أدشمل وشك 😂</p>
+    <p>نفسي في ده كله بجد يا مونيكا، بس معاكي إنتي. ونفضل نختار بعض كل يوم وبعد كل مشكلة، ونحافظ على اللي بينا ونكبر سوا.</p>
+    <p>وآخر حاجة، أنا عارف إني قلت بحبك لدرجة إن الكلمة اتكررت مليون مرة، بس هقولها تاني ومش هزهق منها. بحبك يا قطتي أوي أوي أوي، وبحب إنك بقيتي جزء من حياتي وتفاصيل يومي. ربنا يخلينا لبعض ويكتبلنا الخير، ونفضل دايما في ضهر بعض ونبقى سبب في راحة وفرحة بعض.</p>
+    <p>كل 12/12 وإنتي معايا وفي حياتي يا حبيبتي ونور عيني، وإن شاء الله نفضل نحتفل بكل تاريخ مميز سوا، لحد ما التواريخ كلها تبقى مجرد حجة أقولك فيها إني بحبك 😂♥️</p>
+    <p class="sign">بموت فيكي يا قطتي ♥️♥️♥️🫂🫂🫂</p>
+  
+  </div>
+  <p class="ft">الأغنية اللي بتفكرني بيكي دايما 🎶</p>
+  <div class="row">
+    <a class="btn spot" id="song" target="_blank" rel="noopener" href="https://open.spotify.com/track/6yrZoKcoa7EIx7e7uCCmPW?si=efd0c4df5c5c4fc2">🎵 شغلي الأغنية على سبوتيفاي</a>
+    <button class="ghost" onclick="restart()">🔁 من الأول</button>
+  </div>
+</section>
+
+</main>
+<script>
+var QUESTION = "اسم دلع بناديكي بيه دايما؟ 🥰";
+var ANSWER = "قطتي";
+document.getElementById('q').textContent = QUESTION;
+
+(function(){
+  var fx=document.getElementById('fx'),sym=['💗','💖','❤️','✨','💕','🤍'];
+  for(var i=0;i<24;i++){
+    var s=document.createElement('span');
+    s.textContent=sym[i%sym.length];
+    s.style.left=(Math.random()*100)+'%';
+    s.style.fontSize=(14+Math.random()*22)+'px';
+    s.style.animationDuration=(9+Math.random()*10)+'s';
+    s.style.animationDelay=(-Math.random()*16)+'s';
+    fx.appendChild(s);
+  }
+})();
+
+function show(id){
+  var all=document.querySelectorAll('.screen');
+  for(var i=0;i<all.length;i++)all[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  document.getElementById('bar').style.display=(id==='s3')?'block':'none';
+  window.scrollTo(0,0);onScroll();
+}
+function openEnv(){
+  var e=document.getElementById('env');
+  if(e.classList.contains('open'))return;
+  e.classList.add('open');
+  document.getElementById('hint').style.opacity=0;
+  setTimeout(function(){e.classList.add('gone')},2000);
+  setTimeout(function(){show('s1');setTimeout(function(){document.getElementById('ans').focus()},400)},2600);
+}
+function norm(v){
+  return v.replace(/[\u064B-\u065F\u0640]/g,'').replace(/[ىئ]/g,'ي').replace(/[أإآ]/g,'ا').replace(/[^\u0621-\u064A]/g,'');
+}
+function check(){
+  var inp=document.getElementById('ans'),msg=document.getElementById('msg'),gl=document.getElementById('gl');
+  var raw=inp.value.trim();
+  function bad(t){msg.textContent=t;gl.classList.remove('shake');void gl.offsetWidth;gl.classList.add('shake')}
+  if(!raw){bad('اكتبي إجابة يا لطخة 😂💗');return}
+  if(norm(raw)!==norm(ANSWER)){bad('لا يا لطخة، مش دي 😂 فكري تاني');return}
+  msg.textContent='';
+  show('s2');
+}
+function restart(){
+  document.getElementById('ans').value='';
+  document.getElementById('msg').textContent='';
+  show('s1');
+}
+function onScroll(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('barfill').style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+}
+window.addEventListener('scroll',onScroll);
+</script>
+</body>
+</html>
